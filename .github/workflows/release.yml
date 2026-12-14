@@ -8,7 +8,7 @@ on:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     steps:
       - uses: actions/checkout@v4
 
@@ -29,7 +29,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: commure-rops-4c8g
             target: x86_64-unknown-linux-musl
           - os: macos-latest
             target: x86_64-apple-darwin
@@ -49,7 +49,7 @@ jobs:
           target: ${{ matrix.target }}
 
       - name: Install musl
-        if: matrix.os == 'ubuntu-latest'
+        if: matrix.os == 'commure-rops-4c8g'
         run: sudo apt-get update && sudo apt-get install -y musl-tools
 
       - name: Build
@@ -80,7 +80,7 @@ jobs:
 
   release:
     needs: create-binaries
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
 
     steps:
       - name: Download artifacts
@@ -98,7 +98,7 @@ jobs:
 
   publish:
     needs: release
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     steps:
       - uses: actions/checkout@v4
 
