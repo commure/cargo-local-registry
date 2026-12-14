@@ -10,7 +10,7 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [commure-rops-4c8g, macos-latest, windows-latest]
         rust: [stable]
 
     runs-on: ${{ matrix.os }}
